@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const statPending = document.getElementById('statPending');
     const statCompleted = document.getElementById('statCompleted');
     
-    const filterTabs = document.querySelectorAll('.filter-tab');
+    const filterTabs = document.querySelectorAll('.stat-card');
     const boardSearch = document.getElementById('boardSearch');
     
     // Create Post Modal Elements

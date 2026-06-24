@@ -36,8 +36,8 @@
         
         <!-- Board Stats Header -->
         <section class="board-stats-row">
-            <div class="stat-card">
-                <div class="stat-card-icon" style="background: rgba(102, 252, 241, 0.1); color: var(--neon-cyan);">
+            <div class="stat-card active" id="statCardTotal" data-filter="all">
+                <div class="stat-card-icon stat-total-icon">
                     <i class="fa-solid fa-list-check"></i>
                 </div>
                 <div>
@@ -46,8 +46,8 @@
                 </div>
             </div>
             
-            <div class="stat-card">
-                <div class="stat-card-icon" style="background: rgba(255, 49, 49, 0.1); color: var(--neon-ruby);">
+            <div class="stat-card" id="statCardPending" data-filter="pending">
+                <div class="stat-card-icon stat-pending-icon">
                     <i class="fa-solid fa-hourglass-half"></i>
                 </div>
                 <div>
@@ -56,8 +56,8 @@
                 </div>
             </div>
             
-            <div class="stat-card">
-                <div class="stat-card-icon" style="background: rgba(138, 43, 226, 0.1); color: var(--neon-purple);">
+            <div class="stat-card" id="statCardCompleted" data-filter="completed">
+                <div class="stat-card-icon stat-completed-icon">
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
                 <div>
@@ -90,16 +90,6 @@
 
         <!-- Filters and Search Bar -->
         <section class="filters-search-row">
-            <div class="filter-tabs">
-                <button class="filter-tab active" data-filter="all">전체 목록</button>
-                <button class="filter-tab" data-filter="pending">
-                    <span class="dot dot-pending"></span>피드백 대기중
-                </button>
-                <button class="filter-tab" data-filter="completed">
-                    <span class="dot dot-completed"></span>피드백 완료
-                </button>
-            </div>
-            
             <div class="search-and-toggle-group">
                 <button id="myPostsToggle" class="my-posts-toggle-btn" title="내가 등록한 글만 필터링합니다.">
                     <i class="fa-solid fa-user"></i> 내가 올린 피드백

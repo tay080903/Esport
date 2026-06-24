@@ -2,24 +2,24 @@
 
 /* CSS Custom Properties / Design System */
 :root {
-    --bg-dark: #0B0C10;
-    --bg-card: #151A22;
-    --bg-card-hover: #1F2833;
+    --bg-dark: #F4F6F9;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #EDF2F7;
     
-    /* Neon Colors */
-    --neon-cyan: #66FCF1;
-    --neon-cyan-glow: rgba(102, 252, 241, 0.4);
-    --neon-purple: #8A2BE2;
-    --neon-purple-glow: rgba(138, 43, 226, 0.4);
-    --neon-gold: #FFAC1C;
-    --neon-gold-glow: rgba(255, 172, 28, 0.4);
-    --neon-ruby: #FF3131;
-    --neon-ruby-glow: rgba(255, 49, 49, 0.4);
+    /* Premium Brand Colors (Optimized for light mode) */
+    --neon-cyan: #00B4D8;
+    --neon-cyan-glow: rgba(0, 180, 216, 0.15);
+    --neon-purple: #7209B7;
+    --neon-purple-glow: rgba(114, 9, 183, 0.15);
+    --neon-gold: #F77F00;
+    --neon-gold-glow: rgba(247, 127, 0, 0.15);
+    --neon-ruby: #D90429;
+    --neon-ruby-glow: rgba(217, 4, 41, 0.15);
 
     /* Text Colors */
-    --text-main: #FFFFFF;
-    --text-muted: #C5C6C7;
-    --text-neon: #66FCF1;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --text-neon: #0077B6;
 
     /* Fonts */
     --font-heading: 'Orbitron', sans-serif;
@@ -76,11 +76,11 @@ body::before {
     width: 100vw;
     height: 100vh;
     background: 
-        linear-gradient(rgba(11, 12, 16, 0.85), rgba(11, 12, 16, 0.98)),
-        radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 10% 80%, rgba(102, 252, 241, 0.08) 0%, transparent 50%),
-        linear-gradient(rgba(102, 252, 241, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(102, 252, 241, 0.02) 1px, transparent 1px);
+        linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%),
+        radial-gradient(circle at 80% 20%, rgba(114, 9, 183, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(0, 180, 216, 0.06) 0%, transparent 50%),
+        linear-gradient(rgba(0, 180, 216, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 216, 0.02) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     z-index: -1;
     pointer-events: none;
@@ -119,9 +119,9 @@ a {
 
 .btn-primary {
     background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
-    color: var(--bg-dark);
+    color: #FFFFFF;
     border: none;
-    box-shadow: 0 0 15px var(--neon-cyan-glow);
+    box-shadow: 0 4px 12px var(--neon-cyan-glow);
 }
 
 .btn-primary::after {
@@ -141,21 +141,21 @@ a {
 
 .btn-primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 25px var(--neon-cyan-glow), 0 0 10px var(--neon-purple-glow);
+    box-shadow: 0 8px 20px var(--neon-cyan-glow), 0 4px 12px var(--neon-purple-glow);
 }
 
 .btn-secondary {
     background: transparent;
     color: var(--text-main);
     border: 2px solid var(--neon-purple);
-    box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
+    box-shadow: 0 4px 12px rgba(114, 9, 183, 0.1);
 }
 
 .btn-secondary:hover {
     background: var(--neon-purple);
     color: #fff;
     transform: translateY(-3px);
-    box-shadow: 0 0 20px var(--neon-purple-glow);
+    box-shadow: 0 8px 20px var(--neon-purple-glow);
 }
 
 /* Header & Navigation */
@@ -164,16 +164,16 @@ header {
     top: 0;
     left: 0;
     width: 100%;
-    background: rgba(11, 12, 16, 0.85);
+    background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(102, 252, 241, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     z-index: 1000;
 }
 
 header.scrolled {
-    background: rgba(11, 12, 16, 0.95);
+    background: rgba(255, 255, 255, 0.95);
     padding: 0.2rem 0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
 .nav-container {
@@ -233,29 +233,70 @@ header.scrolled {
 
 .stat-card {
     background: var(--bg-card);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(0, 0, 0, 0.05);
     border-radius: 8px;
     padding: 1.5rem;
     display: flex;
     align-items: center;
     gap: 1.2rem;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    transition: var(--transition-bounce);
+    cursor: pointer;
+    user-select: none;
 }
 
 .stat-card:hover {
-    border-color: rgba(102, 252, 241, 0.2);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
 }
 
 .stat-card-icon {
     width: 50px;
     height: 50px;
-    border-radius: 6px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.4rem;
+    transition: var(--transition-smooth);
+}
+
+/* Stat Card Icon variations */
+.stat-total-icon {
+    background: rgba(0, 180, 216, 0.1);
+    color: var(--neon-cyan);
+}
+.stat-pending-icon {
+    background: rgba(217, 4, 41, 0.1);
+    color: var(--neon-ruby);
+}
+.stat-completed-icon {
+    background: rgba(114, 9, 183, 0.1);
+    color: var(--neon-purple);
+}
+
+/* Scale up icon when card is active */
+.stat-card.active .stat-card-icon {
+    transform: scale(1.1);
+}
+
+/* Specific active filter state for each card type */
+.stat-card#statCardTotal.active {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 180, 216, 0.05);
+    box-shadow: 0 6px 15px rgba(0, 180, 216, 0.12);
+}
+
+.stat-card#statCardPending.active {
+    border-color: var(--neon-ruby);
+    background: rgba(217, 4, 41, 0.05);
+    box-shadow: 0 6px 15px rgba(217, 4, 41, 0.12);
+}
+
+.stat-card#statCardCompleted.active {
+    border-color: var(--neon-purple);
+    background: rgba(114, 9, 183, 0.05);
+    box-shadow: 0 6px 15px rgba(114, 9, 183, 0.12);
 }
 
 .stat-card-label {
@@ -270,14 +311,14 @@ header.scrolled {
     font-family: var(--font-heading);
     font-size: 1.8rem;
     font-weight: 900;
-    color: #fff;
+    color: var(--text-main);
     margin-top: 2px;
 }
 
 /* Game Filter Bar Section */
 .game-filter-section {
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     padding-bottom: 1.2rem;
 }
 
@@ -289,8 +330,8 @@ header.scrolled {
 }
 
 .game-filter-tab {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.06);
     color: var(--text-muted);
     padding: 0.7rem 1.3rem;
     border-radius: 4px;
@@ -308,15 +349,15 @@ header.scrolled {
 
 .game-filter-tab:hover {
     border-color: var(--neon-purple);
-    color: #fff;
+    color: var(--text-main);
     transform: translateY(-2px);
 }
 
 .game-filter-tab.active {
-    background: linear-gradient(135deg, var(--neon-purple), rgba(102, 252, 241, 0.15));
-    border-color: var(--neon-cyan);
-    color: var(--neon-cyan);
-    box-shadow: 0 0 15px rgba(138, 43, 226, 0.3), inset 0 0 8px rgba(102, 252, 241, 0.1);
+    background: rgba(114, 9, 183, 0.08);
+    border-color: var(--neon-purple);
+    color: var(--neon-purple);
+    box-shadow: 0 4px 12px rgba(114, 9, 183, 0.1);
 }
 
 /* Filters & Search Row */
@@ -388,7 +429,7 @@ header.scrolled {
 
 .my-posts-toggle-btn {
     background: var(--bg-card);
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,0,0,0.08);
     color: var(--text-muted);
     padding: 0.65rem 1.2rem;
     border-radius: 4px;
@@ -405,14 +446,14 @@ header.scrolled {
 
 .my-posts-toggle-btn:hover {
     border-color: var(--neon-purple);
-    color: #fff;
+    color: var(--text-main);
 }
 
 .my-posts-toggle-btn.active {
     background: var(--neon-purple);
     border-color: var(--neon-purple);
     color: #fff;
-    box-shadow: 0 0 15px var(--neon-purple-glow);
+    box-shadow: 0 4px 12px var(--neon-purple-glow);
 }
 
 .search-box {
@@ -432,10 +473,10 @@ header.scrolled {
 .search-box input {
     width: 100%;
     background: var(--bg-card);
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,0,0,0.08);
     padding: 0.65rem 1rem 0.65rem 2.4rem;
     border-radius: 4px;
-    color: #fff;
+    color: var(--text-main);
     font-family: var(--font-body);
     font-size: 0.9rem;
     transition: var(--transition-smooth);
@@ -450,23 +491,23 @@ header.scrolled {
 /* Bulletin Board List Container */
 .board-list-section {
     background: var(--bg-card);
-    border: 1px solid rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,0,0,0.06);
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
 }
 
 .board-list-header {
     display: grid;
     grid-template-columns: 1fr 180px 140px 140px;
     padding: 1rem 1.5rem;
-    background: rgba(11, 12, 16, 0.6);
+    background: #F8FAFC;
     font-family: var(--font-heading);
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--text-muted);
     letter-spacing: 1px;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
 }
 
 .board-list {
@@ -478,13 +519,13 @@ header.scrolled {
 /* Game separation section headings */
 .board-game-heading {
     padding: 1.2rem 1.5rem 0.6rem;
-    background: linear-gradient(90deg, rgba(138, 43, 226, 0.08) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(114, 9, 183, 0.05) 0%, transparent 100%);
     font-family: var(--font-heading);
     font-size: 0.95rem;
     font-weight: 900;
-    color: var(--neon-cyan);
+    color: var(--neon-purple);
     letter-spacing: 1.5px;
-    border-bottom: 1px solid rgba(138, 43, 226, 0.15);
+    border-bottom: 1px solid rgba(114, 9, 183, 0.1);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -496,15 +537,15 @@ header.scrolled {
     display: inline-block;
     width: 4px;
     height: 14px;
-    background: var(--neon-cyan);
-    box-shadow: 0 0 8px var(--neon-cyan);
+    background: var(--neon-purple);
+    box-shadow: 0 0 8px var(--neon-purple-glow);
 }
 
 .board-game-heading span.game-count-badge {
     font-family: var(--font-body);
     font-size: 0.75rem;
     font-weight: 700;
-    background: rgba(255,255,255,0.05);
+    background: rgba(0, 0, 0, 0.05);
     color: var(--text-muted);
     padding: 1px 7px;
     border-radius: 10px;
@@ -516,7 +557,7 @@ header.scrolled {
     grid-template-columns: 1fr 180px 140px 140px;
     align-items: center;
     padding: 1.2rem 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
     cursor: pointer;
     transition: var(--transition-smooth);
 }
@@ -658,7 +699,7 @@ header.scrolled {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(11, 12, 16, 0.85);
+    background: rgba(15, 23, 42, 0.4);
     backdrop-filter: blur(8px);
     z-index: 1100;
     opacity: 0;
@@ -676,10 +717,10 @@ header.scrolled {
 }
 
 .modal-content {
-    background: var(--bg-card);
-    border: 1px solid rgba(102, 252, 241, 0.2);
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 8px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 25px rgba(102, 252, 241, 0.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1), 0 0 25px rgba(0, 0, 0, 0.02);
     transform: translateY(30px);
     transition: var(--transition-bounce);
     position: relative;
@@ -709,7 +750,7 @@ header.scrolled {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1.8rem;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     padding-bottom: 1rem;
 }
 
@@ -730,7 +771,7 @@ header.scrolled {
 
 .close-modal-btn:hover {
     color: var(--neon-cyan);
-    background: rgba(255,255,255,0.05);
+    background: rgba(0,0,0,0.05);
 }
 
 .modal-form {
@@ -762,11 +803,11 @@ header.scrolled {
 .form-group input, 
 .form-group select, 
 .form-group textarea {
-    background: rgba(11, 12, 16, 0.6);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: #FFFFFF;
+    border: 1px solid rgba(0,0,0,0.08);
     padding: 0.75rem 0.9rem;
     border-radius: 4px;
-    color: #fff;
+    color: var(--text-main);
     font-family: var(--font-body);
     font-size: 0.9rem;
     transition: var(--transition-smooth);
@@ -774,7 +815,7 @@ header.scrolled {
 
 .form-group select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 10px center;
     background-size: 18px;
@@ -817,13 +858,13 @@ header.scrolled {
 .detail-main-col {
     padding: 2.5rem;
     overflow-y: auto;
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .detail-sidebar-col {
     display: flex;
     flex-direction: column;
-    background: rgba(11, 12, 16, 0.5);
+    background: #F8FAFC;
     height: 100%;
 }
 
@@ -923,8 +964,8 @@ header.scrolled {
 .comment-item {
     padding: 1rem;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .comment-item-header {
@@ -937,7 +978,7 @@ header.scrolled {
 
 .comment-author-name {
     font-weight: 700;
-    color: #fff;
+    color: var(--text-main);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -945,19 +986,19 @@ header.scrolled {
 
 .comment-item-body {
     font-size: 0.88rem;
-    color: var(--text-muted);
+    color: var(--text-main);
     white-space: pre-wrap;
 }
 
 /* Coach comment styling */
 .comment-coach {
-    background: rgba(138, 43, 226, 0.06);
-    border: 1px solid rgba(138, 43, 226, 0.25);
-    box-shadow: 0 0 15px rgba(138, 43, 226, 0.05);
+    background: rgba(114, 9, 183, 0.03);
+    border: 1px solid rgba(114, 9, 183, 0.15);
+    box-shadow: 0 4px 10px rgba(114, 9, 183, 0.02);
 }
 
 .comment-coach .comment-author-name {
-    color: var(--neon-cyan);
+    color: var(--neon-purple);
 }
 
 .coach-badge-tag {
@@ -974,8 +1015,8 @@ header.scrolled {
 /* Comment Form styling */
 .comment-submit-form {
     padding: 1.2rem 1.5rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    background: rgba(6, 7, 10, 0.5);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    background: #FFFFFF;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -989,11 +1030,11 @@ header.scrolled {
 }
 
 .comment-input-row input {
-    background: rgba(11, 12, 16, 0.6);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 0.5rem 0.8rem;
     border-radius: 4px;
-    color: #fff;
+    color: var(--text-main);
     font-family: var(--font-body);
     font-size: 0.85rem;
     max-width: 140px;
@@ -1024,7 +1065,7 @@ header.scrolled {
 }
 
 .coach-checkbox-label input:checked + span {
-    color: var(--neon-cyan);
+    color: var(--neon-purple);
 }
 
 .comment-textarea-row {
@@ -1035,11 +1076,11 @@ header.scrolled {
 
 .comment-textarea-row textarea {
     width: 100%;
-    background: rgba(11, 12, 16, 0.6);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 0.6rem 2.8rem 0.6rem 0.8rem;
     border-radius: 4px;
-    color: #fff;
+    color: var(--text-main);
     font-family: var(--font-body);
     font-size: 0.88rem;
     resize: none;
@@ -1149,8 +1190,8 @@ header.scrolled {
 
 /* Footer Section */
 footer {
-    background: #06070a;
-    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    background: #FFFFFF;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
     padding: 2.5rem 0 2rem;
 }
 
